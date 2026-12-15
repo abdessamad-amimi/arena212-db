@@ -7,12 +7,25 @@ CREATE TABLE IF NOT EXISTS jeux(
     plateforme VARCHAR(50)
 );
 
+ALTER TABLE jeux MODIFY plateforme ENUM('PC', 'Console', 'Mobile');
+
 CREATE TABLE IF NOT EXISTS joueurs(
     identifiant INT PRIMARY KEY AUTO_INCREMENT,
     pseudo VARCHAR(50) UNIQUE NOT NULL,
-    nomComplet VARCHAR(50) NOT NULL
-    email
-    ville
-    dateNaissance
-    dateInscription
-)
+    nomComplet VARCHAR(50) NOT NULL,
+    email VARCHAR(80) UNIQUE NOT NULL,
+    ville VARCHAR(50) NOT NULL,
+    dateNaissance DATE,
+    dateInscription DATE DEFAULT (CURRENT_DATE)
+);
+
+CREATE TABLE IF NOT EXISTS tournois(
+    identifiant INT PRIMARY KEY AUTO_INCREMENT,
+    nom VARCHAR(50) NOT NULL,
+    idJeu INT NOT NULL,
+    ville VARCHAR(50) NOT NULL,
+    dateTournoi DATE,
+    prizePool DATE DEFAULT (CURRENT_DATE),
+    statut VARCHAR
+    FOREIGN KEY (idJeu) REFERENCES jeu(id) ON DELETE RESTRICT
+);
