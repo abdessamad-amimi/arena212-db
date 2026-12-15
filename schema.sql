@@ -1,5 +1,7 @@
 CREATE DATABASE IF NOT EXISTS arena212_db;
 
+USE arena212_db;
+
 CREATE TABLE
     IF NOT EXISTS jeux (
         identifiant INT PRIMARY KEY AUTO_INCREMENT,
