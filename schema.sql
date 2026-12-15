@@ -24,8 +24,19 @@ CREATE TABLE IF NOT EXISTS tournois(
     nom VARCHAR(50) NOT NULL,
     idJeu INT NOT NULL,
     ville VARCHAR(50) NOT NULL,
-    dateTournoi DATE,
-    prizePool DATE DEFAULT (CURRENT_DATE),
-    statut VARCHAR
-    FOREIGN KEY (idJeu) REFERENCES jeu(id) ON DELETE RESTRICT
+    dateTournoi DATE NOT NULL,
+    prizePool DECIMAL(10,2) CHECK(prizePool >= 0) DEFAULT (0),
+    statut ENUM('avenir', 'encours', 'termine')  DEFAULT ("avenir"),
+    FOREIGN KEY (idJeu) REFERENCES jeux(identifiant) ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS inscriptions (
+    joueur_id INT NOT NULL,
+    tournoi_id INT NOT NULL,
+    dateInscription DATETIME DEFAULT (CURRENT_TIMESTAMP),
+    classementFinal INT CHECK (classementFinal > 0),
+    PointsGagnes INT CHECK(PointsGagnes >= 0) DEFAULT (0),
+    PRIMARY KEY(joueur_id, tournoi_id),
+    FOREIGN KEY (joueur_id) REFERENCES joueurs(identifiant) ON DELETE CASCADE,
+    FOREIGN KEY (tournoi_id) REFERENCES tournois(identifiant) ON DELETE CASCADE
 );
