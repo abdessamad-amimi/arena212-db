@@ -196,3 +196,14 @@ VALUES
         '2000-05-06',
         '2026-11-25'
     );
+
+INSERT INTO tournois (nom, idJeu, ville, dateTournoi, prizePool, statut) VALUES
+    ('Casablanca Valorant Cup',   1, 'Casablanca', '2026-10-10', 15000, 'termine'),
+    ('Rabat CS2 Open',            2, 'Rabat',      '2026-10-24',  8000, 'termine'),
+    ('Tanger FC Showdown',        3, 'Tanger',     '2026-11-07',  5000, 'termine'),
+    ('Marrakech Fight Night',     4, 'Marrakech',  '2026-11-21',  3000, 'termine'),
+    ('Agadir Battle Royale',      5, 'Agadir',     '2026-12-05',  6000, 'termine'),
+    ('Oujda Kart Cup',            7, 'Oujda',      '2026-12-14',  2000, 'encours'),
+    ('Casablanca Winter MOBA',    8, 'Casablanca', '2026-12-20', 20000, 'avenir'), 
+    ('Rabat Mobile Clash',        6, 'Rabat',      '2026-12-27',  4000, 'avenir'), 
+    ('Tanger New Year Cup',       1, 'Tanger',     '2026-12-30', 10000, 'avenir'); 
